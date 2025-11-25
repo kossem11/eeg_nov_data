@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  eeg-processor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: eeg_processor
+    volumes:
+      - ./data/raw_data:/app/data/raw_data:ro
+      - ./data/preprocesed:/app/data/preprocesed
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    restart: "no"
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+          cpus: '4.0'
+        reservations:
+          memory: 4G
+          cpus: '2.0'
+
+  eeg-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: eeg_processor_dev
+    volumes:
+      - ./data/raw_data:/app/data/raw_data:ro
+      - ./data/preprocesed:/app/data/preprocesed
+      - ./readers:/app/readers
+      - ./models:/app/models
+      - ./:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    stdin_open: true
+    tty: true
+    restart: "no"
+    command: tail -f /dev/null  # Keep container running for development
