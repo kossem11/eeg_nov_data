@@ -72,6 +72,8 @@ def save_to_svx(group_data, group_stimuli, output_file, target, filename):
     
     if all_data:
         df = pd.DataFrame(all_data)
-        df.to_csv(output_file, index=False, sep='\t', float_format='%.6f')
-
-# Убираем основной блок if __name__ == "__main__"
+        
+        if os.path.exists(output_file):
+            df.to_csv(output_file, mode='a', header=False, index=False, sep='\t', float_format='%.6f')
+        else:
+            df.to_csv(output_file, mode='w', header=True, index=False, sep='\t', float_format='%.6f')

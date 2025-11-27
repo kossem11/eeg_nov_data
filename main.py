@@ -1,6 +1,6 @@
 import sys
 import os
-from readers.EEGreader import find_vhdr, read_eeg_data, save_to_svx
+from readers.EEG_reader import find_vhdr, read_eeg_data, save_to_svx
 
 # Конфигурация
 groups = {
@@ -40,7 +40,8 @@ def main():
                        group_stimuli=group_stimuli, 
                        output_file='/app/data/preprocesed/first.csv', 
                        target=['group1', 'group2', 'group3'],
-                       filename=ifile)
+                       filename=ifile,
+                       mode='a')
             
             print(f"Successfully processed {ifile}")
             
